@@ -158,6 +158,7 @@ app.post("/push", (req, res) => {
 
 // GET /length
 app.get("/length", (req, res) => {
+    res.setHeader("Content-Type", "application/json");
     res.send(JSON.stringify(stack.length));
 });
 
@@ -166,9 +167,8 @@ app.get("/peek", (req, res) => {
     if (stack.length === 0) {
         return res.sendStatus(400);
     }
-
-    const top = stack[stack.length - 1];
-    res.send(JSON.stringify(top));
+    res.setHeader("Content-Type", "application/json");
+    res.send(JSON.stringify(stack[stack.length - 1]));
 });
 
 // GET /pop
@@ -176,8 +176,8 @@ app.get("/pop", (req, res) => {
     if (stack.length === 0) {
         return res.sendStatus(400);
     }
-
     const value = stack.pop();
+    res.setHeader("Content-Type", "application/json");
     res.send(JSON.stringify(value));
 });
 
