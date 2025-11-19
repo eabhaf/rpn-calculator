@@ -184,62 +184,58 @@ app.get("/pop", (req, res) => {
 // GET /add
 app.get("/add", (req, res) => {
     if (stack.length < 2) {
-        return res.sendStatus(400);
+        return res.status(400).send("");
     }
 
     const b = stack.pop();
     const a = stack.pop();
-    const result = a + b;
+    stack.push(a + b);
 
-    stack.push(result);
-    res.send("");
+    res.status(200).send("");
 });
 
 // GET /subtract
 app.get("/subtract", (req, res) => {
     if (stack.length < 2) {
-        return res.sendStatus(400);
+        return res.status(400).send("");
     }
 
     const b = stack.pop();
     const a = stack.pop();
-    const result = a - b;
+    stack.push(a - b);
 
-    stack.push(result);
-    res.send("");
+    res.status(200).send("");
 });
 
 // GET /multiply
 app.get("/multiply", (req, res) => {
     if (stack.length < 2) {
-        return res.sendStatus(400);
+        return res.status(400).send("");
     }
 
     const b = stack.pop();
     const a = stack.pop();
-    const result = a * b;
+    stack.push(a * b);
 
-    stack.push(result);
-    res.send("");
+    res.status(200).send("");
 });
 
 // GET /divide
 app.get("/divide", (req, res) => {
     if (stack.length < 2) {
-        return res.sendStatus(400);
+        return res.status(400).send("");
     }
 
     const b = stack.pop();
     const a = stack.pop();
 
     if (b === 0) {
-        return res.sendStatus(400);
+        return res.status(400).send("");
     }
 
-    const result = Math.floor(a / b);
+    stack.push(Math.floor(a / b));
 
-    stack.push(result);
-    res.send("");
+    res.status(200).send("");
 });
 
 
