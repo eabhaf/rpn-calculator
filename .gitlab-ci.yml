@@ -10,5 +10,6 @@ image: "smblott/dcu-docker-gitlab-ci"
 
 test:
    script:
-      - echo replace these commands such that the tests
-      - echo are run in the CI environment on GitLab
+      - npm install
+      - make random
+      - make rpn
