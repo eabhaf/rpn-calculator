@@ -109,9 +109,6 @@ app.use(express.static('./static'));
 //
 var stack = [];
 
-app.post("/push", function(req, res) {
-  // this seems like the obvious place to start.
-});
 
 
 
