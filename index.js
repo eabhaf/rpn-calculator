@@ -138,6 +138,114 @@ app.post("/push", function(req, res) {
  * or "/push".
  */
 
+let stack = [];
+
+// POST /push
+app.post("/push", (req, res) => {
+    const data = req.body;
+
+    if (!data || !Array.isArray(data.values)) {
+        return res.sendStatus(400);
+    }
+
+    for (let i = 0; i < data.values.length; i++) {
+        if (typeof data.values[i] !== "number") {
+            return res.sendStatus(400);
+        }
+    }
+
+    for (let i = 0; i < data.values.length; i++) {
+        stack.push(data.values[i]);
+    }
+
+    res.sendStatus(200);
+});
+
+// GET /length
+app.get("/length", (req, res) => {
+    res.send(JSON.stringify(stack.length));
+});
+
+// GET /peek
+app.get("/peek", (req, res) => {
+    if (stack.length === 0) {
+        return res.sendStatus(400);
+    }
+
+    const top = stack[stack.length - 1];
+    res.send(JSON.stringify(top));
+});
+
+// GET /pop
+app.get("/pop", (req, res) => {
+    if (stack.length === 0) {
+        return res.sendStatus(400);
+    }
+
+    const value = stack.pop();
+    res.send(JSON.stringify(value));
+});
+
+// GET /add
+app.get("/add", (req, res) => {
+    if (stack.length < 2) {
+        return res.sendStatus(400);
+    }
+
+    const b = stack.pop();
+    const a = stack.pop();
+    const result = a + b;
+
+    stack.push(result);
+    res.sendStatus(200);
+});
+
+// GET /subtract
+app.get("/subtract", (req, res) => {
+    if (stack.length < 2) {
+        return res.sendStatus(400);
+    }
+
+    const b = stack.pop();
+    const a = stack.pop();
+    const result = a - b;
+
+    stack.push(result);
+    res.sendStatus(200);
+});
+
+// GET /multiply
+app.get("/multiply", (req, res) => {
+    if (stack.length < 2) {
+        return res.sendStatus(400);
+    }
+
+    const b = stack.pop();
+    const a = stack.pop();
+    const result = a * b;
+
+    stack.push(result);
+    res.sendStatus(200);
+});
+
+// GET /divide
+app.get("/divide", (req, res) => {
+    if (stack.length < 2) {
+        return res.sendStatus(400);
+    }
+
+    const b = stack.pop();
+    const a = stack.pop();
+
+    if (b === 0) {
+        return res.sendStatus(400);
+    }
+
+    const result = Math.floor(a / b);
+
+    stack.push(result);
+    res.sendStatus(200);
+});
 
 
 
