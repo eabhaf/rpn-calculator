@@ -192,7 +192,7 @@ app.get("/add", (req, res) => {
     const result = a + b;
 
     stack.push(result);
-    res.sendStatus(200);
+    res.send("");
 });
 
 // GET /subtract
@@ -206,7 +206,7 @@ app.get("/subtract", (req, res) => {
     const result = a - b;
 
     stack.push(result);
-    res.sendStatus(200);
+    res.send("");
 });
 
 // GET /multiply
@@ -220,7 +220,7 @@ app.get("/multiply", (req, res) => {
     const result = a * b;
 
     stack.push(result);
-    res.sendStatus(200);
+    res.send("");
 });
 
 // GET /divide
@@ -239,7 +239,7 @@ app.get("/divide", (req, res) => {
     const result = Math.floor(a / b);
 
     stack.push(result);
-    res.sendStatus(200);
+    res.send("");
 });
 
 
