@@ -138,8 +138,6 @@ app.post("/push", function(req, res) {
  * or "/push".
  */
 
-let stack = [];
-
 // POST /push
 app.post("/push", (req, res) => {
     const data = req.body;
