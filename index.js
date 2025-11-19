@@ -1,3 +1,4 @@
+
 // **************************************************
 // Your changes for task 1 go in this file.
 //
@@ -191,7 +192,8 @@ app.get("/add", (req, res) => {
     const a = stack.pop();
     stack.push(a + b);
 
-    res.status(200).send("");
+    res.setHeader("Content-Type", "text/plain");
+    res.send("");
 });
 
 // GET /subtract
@@ -204,7 +206,9 @@ app.get("/subtract", (req, res) => {
     const a = stack.pop();
     stack.push(a - b);
 
-    res.status(200).send("");
+    res.setHeader("Content-Type", "text/plain");
+    res.send("");
+
 });
 
 // GET /multiply
@@ -217,7 +221,8 @@ app.get("/multiply", (req, res) => {
     const a = stack.pop();
     stack.push(a * b);
 
-    res.status(200).send("");
+    res.setHeader("Content-Type", "text/plain");
+    res.send("");
 });
 
 // GET /divide
@@ -235,7 +240,9 @@ app.get("/divide", (req, res) => {
 
     stack.push(Math.floor(a / b));
 
-    res.status(200).send("");
+    res.setHeader("Content-Type", "text/plain");
+    res.send("");
+
 });
 
 
