@@ -5,3 +5,11 @@
 # #
 # # You must have completed task 1 (not 2) before starting on this.
 # # **************************************************
+
+version: '3.8'
+
+services:
+  rpn:
+    build: .
+    ports:
+      - "8000:8000"
