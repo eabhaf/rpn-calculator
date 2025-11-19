@@ -185,6 +185,7 @@ app.get("/pop", (req, res) => {
 // GET /add
 app.get("/add", (req, res) => {
     if (stack.length < 2) {
+        res.setHeader("Content-Type", "text/plain");
         return res.status(400).send("");
     }
 
@@ -199,6 +200,7 @@ app.get("/add", (req, res) => {
 // GET /subtract
 app.get("/subtract", (req, res) => {
     if (stack.length < 2) {
+        res.setHeader("Content-Type", "text/plain");
         return res.status(400).send("");
     }
 
@@ -208,12 +210,12 @@ app.get("/subtract", (req, res) => {
 
     res.setHeader("Content-Type", "text/plain");
     res.send("");
-
 });
 
 // GET /multiply
 app.get("/multiply", (req, res) => {
     if (stack.length < 2) {
+        res.setHeader("Content-Type", "text/plain");
         return res.status(400).send("");
     }
 
@@ -228,6 +230,7 @@ app.get("/multiply", (req, res) => {
 // GET /divide
 app.get("/divide", (req, res) => {
     if (stack.length < 2) {
+        res.setHeader("Content-Type", "text/plain");
         return res.status(400).send("");
     }
 
@@ -235,6 +238,7 @@ app.get("/divide", (req, res) => {
     const a = stack.pop();
 
     if (b === 0) {
+        res.setHeader("Content-Type", "text/plain");
         return res.status(400).send("");
     }
 
@@ -242,9 +246,7 @@ app.get("/divide", (req, res) => {
 
     res.setHeader("Content-Type", "text/plain");
     res.send("");
-
 });
-
 
 
 
