@@ -1,124 +1,61 @@
-Fork and clone this repo.
+# RPN Calculator API
 
-When you are done, push your work back to the `master` branch in your project on GitLab.
+A Reverse Polish Notation (RPN) calculator developed as part of a Computer Science programming project at Dublin City University.
 
-### Node modules
+## Overview
 
-This is a node project.  It depends upon a number of node modules.
+The project involved developing a calculator that uses a stack to store numerical values and perform arithmetic operations.
 
-To install the necessary node modules, use:
+The application provides an API which allows users to add values to the stack, view and remove values, and perform arithmetic operations including addition, subtraction, multiplication and division.
 
-    $ npm install
+## Features
 
-`npm` is the *node package manager*.  This creates a directory `node_modules` containing all of the node
-modules which are required for this project.
+- Add numerical values to the calculator stack
+- View the number of values currently stored
+- View or remove the value at the top of the stack
+- Perform addition, subtraction, multiplication and division
+- Handle invalid requests and insufficient values on the stack
+- Automated testing
+- Docker configuration for running the application
 
-The `make` targets in this directory try to ensure that `npm install` has been run, but it's probably best not
-to rely on that.
+## Technologies Used
 
-### Background
+- JavaScript
+- Node.js
+- Express
+- Docker
+- Git
 
-This is a node/express project.  It is a web server which implements a number of HTTP endpoints.
+## How It Works
 
-It contains a demo random number generator (see `index.js`).  The endpoints are:
+The calculator uses a stack-based approach.
 
-- `/test/maximum` (GET): get the current *maximum* value
-- `/test/maximum` (PUSH): set the current *maximum* value
-- `/test/random` (GET): get a random integer between 0 (inclusive) and *maximum* (exclusive)
+For example, if the stack contains:
 
-There are tests in the `tests` directory.
+`674, 20, 5`
 
-One set of tests uses [mocha](https://www.npmjs.com/package/mocha) and [chai](https://www.npmjs.com/package/chai).
+An addition operation removes the top two values and adds them together:
 
-Run these tests with:
+`674, 25`
 
-    $ make random
+The result is then placed back onto the stack.
 
-A second set of "quick" tests is just a shell script and is more suitable for quick testing.
+Similarly, subtraction, multiplication and division use the two values at the top of the stack.
 
-Run the quick test by first starting the server in one terminal:
+## API Endpoints
 
-    $ make run
+| Endpoint | Description |
+|---|---|
+| `POST /push` | Adds values to the stack |
+| `GET /length` | Returns the number of values on the stack |
+| `GET /peek` | Returns the value at the top of the stack |
+| `GET /pop` | Removes and returns the value at the top of the stack |
+| `GET /add` | Adds the top two values |
+| `GET /subtract` | Subtracts the top value from the value below it |
+| `GET /multiply` | Multiplies the top two values |
+| `GET /divide` | Divides the value below the top value by the top value |
 
-And then running the tests in another terminal with:
+## Testing
 
-    $ make quick
-
-Note: this will initially fail, if you haven't yet implemented all of the necessary HTTP endpoints.
-
-### Interactive development
-
-You will have to restart your server quite frequently.
-
-The `make` target `watch` in this directory uses `nodemon` to automatically restart the server whenever you
-save `index.js`.
-
-    $ make watch
-
-I suggest running `make watch` in one terminal, and editing and running `make quick` in another.
-
-### Task 1
-
-An RPN calculator is a calculator for which the operands precede the operators.
-
-Extend the implementation in `index.js` such that it implements the RPN-calculator API described in
-[./RPN.md](./RPN.md).
-
-You will have to add a number of HTTP endpoints to `index.js` (`/push`, `/peek`, `/pop`, `/add` and so on).
-
-Ensure that `make quick` (which runs home-brew zsh tests) succeeds.
-
-Ensure that `make rpn` (which runs the mocha RPN calculator tests) succeeds.
-
-You should not make any changes to the tests themselves.
-
-The only file which you need to changes in `index.js`.
-
-Marking... this must succeed:
-
-    $ make rpn
-
-### Task 2
-
-Do not proceed to this task until you have successfully completed task 1.
-
-Complete the `.gitlab-ci.yml` CI config files such that the `random` **and** `rpn` tests
-are run (and pass!) when you push your work to GitLab.
-
-Check under "CI/CD" / "Jobs" on GitLab.  Fix any issues which arise (although there really shouldn't be any).
-
-The only file which you need to changes in `.gitlab-ci.yml`.
-
-Marking... I will examine your `.gitlab-ci.yml` manually.
-
-### Task 3
-
-Do not proceed to this task until you have successfully completed task 1 (task 2 doesn't matter).
-
-Look at the bottom of the `Makefile` in this directory, specifically the targets `up`, `docker` and `down`.
-
-Marking... this must succeed:
-
-    $ make up
-    $ make docker
-    $ make down
-
-- `up` uses `docker compose` to bring up a docker container.
-- `docker` runs the same RPN tests as before, but this time against an existing server running on port 8000; this will be your server running inside a docker container.
-- `down` brings the docker container down again.
-
-Your task is to:
-
-1. complete the `Dockerfile` in this directory such that it defines a docker image containing your RPN app;
-   don't forget to include the necessary `node_modules` in your image, and
-2. complete the `docker-compose.yml` file in this directory to bring up a container running your image.
-
-You should map port 8000 on `localhost` to whichever port your app is listening on inside the container
-(probably also port 8000).
-
-This task is very similar to one of the tasks in last week's `ca282-docker-demo` repo.
-
-When you are done, push your work back to the `master` branch in your project on GitLab.
-
-The only files which you need to change are `Dockerfile` and `docker-compose.yml`.
+The project includes automated tests for the calculator functionality.
 
